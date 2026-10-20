@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CallMint Super Intelligence: your idea, a clearer path to build it</title>
+<meta name="description" content="Turn a plain-language idea into a structured product blueprint. Early demo. Apps and tools first, games later.">
+<meta name="theme-color" content="#0d1112">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<canvas id="core" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="brand" href="#top">CallMint</a>
+  <nav><a href="#how">How it works</a><a href="#vision">Vision</a><a class="go" href="#build">Try the demo</a></nav>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Your idea.<br>A clearer path to build it.</h1>
+      <p>CallMint Super Intelligence is being built to turn plain-language ideas into apps, tools and, one day, games. Today there is an early demo that shapes your idea into a blueprint.</p>
+      <p><a class="btn" href="#build">Start with your idea</a></p>
+      <p class="note">Early demo. No account, no AI, nothing sent or saved.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Say it plainly</h3><p>Write your idea the way you would explain it to a friend. No technical words needed.</p></li>
+        <li><h3>Answer four questions</h3><p>What it is, who it is for, what problem it solves and which features matter most.</p></li>
+        <li><h3>Read your blueprint</h3><p>Problem, users, first features, journey, scope, roadmap and validation steps, on one page.</p></li>
+      </ol>
+      <p class="note">Today this runs on simple templates inside your browser. Real AI is planned for a later step and will be labelled clearly when it arrives.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="build">
+    <div class="wrap">
+      <h2>Start with your idea</h2>
+      <p>This is the demo builder. Your answers stay in your browser.</p>
+      <form id="idea-form" novalidate>
+        <label for="idea">Your idea in a sentence</label>
+        <input id="idea" name="idea" type="text" maxlength="160" placeholder="A booking page for home tutors" autocomplete="off">
+        <label for="kind">What are you making?</label>
+        <select id="kind" name="kind"><option value="app">A web or mobile app</option><option value="tool">A tool or automation</option><option value="game">A game</option><option value="unsure">Not sure yet</option></select>
+        <label for="users">Who is it for?</label>
+        <input id="users" name="users" type="text" maxlength="160" placeholder="Independent tutors who teach at students’ homes" autocomplete="off">
+        <label for="problem">What problem does it solve?</label>
+        <textarea id="problem" name="problem" maxlength="400" placeholder="They lose time chasing payments and rescheduling by message"></textarea>
+        <label for="features">Which features matter most? One per line.</label>
+        <textarea id="features" name="features" maxlength="600" placeholder="Shareable booking page&#10;Automatic reminders&#10;Payment tracking"></textarea>
+        <p class="err" id="err" role="alert"></p>
+        <p><button class="btn" type="submit">Create my demo blueprint</button> <button class="link" type="reset">Start over</button></p>
+      </form>
+      <div id="result" aria-live="polite" tabindex="-1" hidden></div>
+    </div>
+  </section>
+
+  <section class="panel" id="sample-section">
+    <div class="wrap">
+      <h2>A sample blueprint</h2>
+      <p>An example idea, a booking tool for home tutors, run through the same demo templates.</p>
+      <div id="sample"></div>
+      <noscript><p>Turn on JavaScript to see the sample.</p></noscript>
+    </div>
+  </section>
+
+  <section class="panel" id="vision">
+    <div class="wrap">
+      <h2>Where this is going</h2>
+      <p>The goal is a platform where anyone can describe what they want in ordinary language and get something that works. We are starting with the blueprint, because a clear plan comes before any build.</p>
+      <div class="lanes">
+        <div class="lane"><h3>Apps</h3><p>Move from blueprint to a working first version. Not built yet.</p></div>
+        <div class="lane"><h3>Tools</h3><p>Small helpers and automations for everyday work. Not built yet.</p></div>
+        <div class="lane"><h3>Games</h3><p>Game ideas shaped the same way, then built. Not started.</p></div>
+      </div>
+      <p class="note">What exists today: this page and the demo above. Nothing more.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><p>CallMint Super Intelligence. An early demo, not a finished product.</p><p><a href="mailto:ai@callmint.si">ai@callmint.si</a></p></div>
+</footer>
+<script defer src="js/idea-core.js"></script>
+<script defer src="js/blueprint-demo.js"></script>
+<script defer src="js/app.js"></script>
+</body>
+</html>
