@@ -23,6 +23,16 @@
       d.appendChild(ul); box.appendChild(d);
     });
   }
+  // M3-b: a truthful label for each kind of result (AI, test-mode fake AI, templates, or templates after AI failed).
+  var REASONS = { timeout: 'it took too long', unreachable: 'the AI backend could not be reached', rate_limited: 'the daily AI limit was reached',
+    budget_exhausted: 'the AI budget was reached', invalid_output: 'its answer did not pass our checks', disabled: 'AI is switched off' };
+  var DEMO_LABEL = 'Demo output. Built from simple templates in your browser. No AI was used, and nothing was sent or saved.';
+  function labelFor(bp) {
+    if (bp.source === 'ai') return 'Written by AI (' + bp.providerLabel + '). Your answers were sent to that AI provider to write it. CallMint did not save them. Check it before you rely on it.';
+    if (bp.source === 'fake-ai') return 'Test mode. Made by the fake AI provider on this device. No real AI was used and nothing left this device.';
+    if (bp.aiFailed) return 'AI did not finish (' + (REASONS[bp.aiFailed] || 'the AI provider had a problem') + '), so this was built from templates in your browser. Your answers may already have reached the AI provider. CallMint did not save them.';
+    return DEMO_LABEL;
+  }
   function sync() {
     if (!window.IdeaCore) return;
     var filled = ids.filter(function (i) { return form.elements[i].value.trim().length > 3; }).length / ids.length;
@@ -39,12 +49,19 @@
       return;
     }
     err.textContent = '';
-    Promise.resolve(provider.generate(a)).then(function (bp) {
-      render(result, bp, 'Demo output. Built from simple templates in your browser. No AI was used, and nothing was sent or saved.');
-      result.hidden = false; done = true; sync();
-      result.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-      result.focus({ preventScroll: true });
-    });
+    var btn = form.querySelector('button[type=submit]'), btnText = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Creating…';
+    var current = window.BlueprintProvider || provider, templates = window.BlueprintTemplates || provider;
+    Promise.resolve().then(function () { return current.generate(a); })
+      .catch(function () { return Promise.resolve(templates.generate(a)).then(function (bp) { bp.aiFailed = bp.aiFailed || 'error'; return bp; }); })
+      .then(function (bp) {
+        render(result, bp, labelFor(bp));
+        result.hidden = false; done = true; sync();
+        result.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+        result.focus({ preventScroll: true });
+      })
+      .catch(function () { err.textContent = 'Something went wrong while building the blueprint. Please try again.'; })
+      .then(function () { btn.disabled = false; btn.textContent = btnText; });
   });
   form.addEventListener('reset', function () {
     result.hidden = true; result.textContent = ''; err.textContent = ''; done = false;
@@ -54,7 +71,7 @@
   addEventListener('scroll', sync, { passive: true });
 
   if (sample) {
-    Promise.resolve(provider.generate({
+    Promise.resolve((window.BlueprintTemplates || provider).generate({
       kind: 'tool',
       idea: 'A booking tool for home tutors',
       users: 'Independent tutors who teach students at home',
