@@ -11,5 +11,8 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
     addEventListener('resize', function () { if (innerWidth > 1180) set(false); });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+  // a link to a collapsed panel (for example index.html#sample-section) opens it
+  function openTarget() { var id = location.hash.slice(1), t = id && document.getElementById(id); if (t && t.tagName === 'DETAILS') t.open = true; }
+  addEventListener('hashchange', openTarget);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { ready(); openTarget(); }); else { ready(); openTarget(); }
 })();
