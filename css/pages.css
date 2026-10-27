@@ -1,0 +1,29 @@
+/* Content pages (Product, Resources, FAQs, Company and the "coming soon" pages). Loaded after site.css and nav.css; every rule is prefixed pg-. */
+.pg-hero{padding:clamp(48px,9vh,100px) 0 18px}
+.pg-eyebrow{margin:0 0 6px;font:600 .8rem/1.4 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.pg-hero h1{font-size:clamp(2.1rem,5vw,3.7rem);line-height:1.06;letter-spacing:-.04em;margin:8px 0 16px;max-width:20ch;text-wrap:balance}
+.pg-hero .lede{max-width:41rem;margin:0 0 20px;color:#c5d4f0;font-size:1.1rem}
+.pg-status{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 6px}
+.pg-section{padding:26px 0}
+.pg-section>.wrap>h2{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+.pg-section>.wrap>p{max-width:44rem;color:#c5d4f0}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:20px 0}
+.pg-card{padding:22px;border-radius:20px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pg-card h3{font-size:1.15rem;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pg-card p{color:#c5d4f0;margin:0 0 12px}
+.pg-card p:last-child{margin-bottom:0}
+.pg-list{margin:14px 0 0;padding:0 0 0 1.2em;color:#c5d4f0;max-width:44rem}.pg-list li{margin:.45em 0}
+.pg-actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.pg-note{margin-top:18px;font-size:.92rem;color:var(--dim);max-width:44rem}
+.pg-faq{max-width:50rem;margin:18px 0 0}
+.pg-faq details{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:0 20px;margin:10px 0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pg-faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;position:relative;font:600 1.05rem/1.4 var(--display);color:#fff}
+.pg-faq summary::-webkit-details-marker{display:none}
+.pg-faq summary::after{content:"+";position:absolute;right:2px;top:14px;font-size:1.3rem;color:var(--cyan)}
+.pg-faq details[open] summary::after{content:"\2212"}
+.pg-faq details p{margin:0 0 16px;color:#c5d4f0}
+.pg-guide{max-width:52rem;margin:26px 0 0}
+.pg-guide li p{max-width:none}
+.pg-guide li .chip{margin-top:2px}
+.pg-bottom{padding:30px 0 70px}
+@media (max-width:700px){.pg-hero h1{max-width:none}.pg-card{padding:18px}}

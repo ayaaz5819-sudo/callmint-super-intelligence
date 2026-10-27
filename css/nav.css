@@ -1,0 +1,62 @@
+/* CallMint.si shared header and footer (nav.css). Every rule is prefixed sx- so it cannot clash with site.css or the App Builder's own styles. */
+.sx-header,.sx-footer{--sx-ink:#eaf2ff;--sx-dim:#94a8cc;--sx-line:rgba(130,180,255,.16);--sx-cyan:#22d3ee;--sx-mint:#2ef2b5;--sx-bg:#050a1f;
+  font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--sx-ink);line-height:1.5}
+.sx-header :focus-visible,.sx-footer :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.sx-header{position:sticky;top:0;z-index:50;background:rgba(5,10,31,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--sx-line);padding-top:env(safe-area-inset-top,0px)}
+.sx-header.sx-overlay{position:fixed;left:0;right:0;top:0}          /* homepage: floats over the 3D hero, as before */
+.sx-bar{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px}
+.sx-brand{display:flex;align-items:center;gap:8px;text-decoration:none;flex:0 0 auto}
+.sx-mark{height:36px;width:auto;display:block}.sx-word{height:24px;width:auto;display:block}
+.sx-nav{display:flex;align-items:center;margin-left:auto}
+.sx-links,.sx-auth{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.sx-auth{margin-left:10px;padding-left:10px;border-left:1px solid var(--sx-line)}
+.sx-nav a.sx-link{display:inline-flex;align-items:center;gap:6px;color:var(--sx-dim);text-decoration:none;font:500 .93rem/1.2 Manrope,system-ui,sans-serif;
+  padding:9px 11px;border-radius:999px;white-space:nowrap;background:none}
+.sx-nav a.sx-link:hover{color:#fff}
+.sx-nav a.sx-link[aria-current="page"]{color:#fff;background:rgba(34,211,238,.12);box-shadow:inset 0 0 0 1px rgba(34,211,238,.32)}
+.sx-nav a.sx-signup{color:var(--sx-ink);box-shadow:inset 0 0 0 1px rgba(130,180,255,.3)}
+.sx-nav a.sx-signup[aria-current="page"]{background:rgba(34,211,238,.12)}
+.sx-soon{font:700 .64rem/1.7 Manrope,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--sx-dim);
+  border:1px solid rgba(148,168,204,.4);border-radius:999px;padding:0 6px}
+.sx-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:1px solid var(--sx-line);border-radius:12px;
+  background:rgba(255,255,255,.04);color:var(--sx-ink);cursor:pointer;box-shadow:none;font:inherit}
+.sx-bars,.sx-bars::before,.sx-bars::after{display:block;width:20px;height:2px;border-radius:2px;background:var(--sx-ink);transition:transform .2s,opacity .2s}
+.sx-bars{position:relative}.sx-bars::before,.sx-bars::after{content:"";position:absolute;left:0}
+.sx-bars::before{top:-6px}.sx-bars::after{top:6px}
+.sx-open .sx-bars{background:transparent}.sx-open .sx-bars::before{top:0;transform:rotate(45deg)}.sx-open .sx-bars::after{top:0;transform:rotate(-45deg)}
+
+/* menu collapses on narrower screens; without JavaScript the links simply stay visible under the logo */
+@media (max-width:1180px){
+  .sx-bar{flex-wrap:wrap}
+  .sx-nav{width:100%;margin:0;flex-direction:column;align-items:stretch;padding:6px 0 12px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto}
+  .sx-links,.sx-auth{flex-direction:column;align-items:stretch;gap:2px}
+  .sx-auth{margin:8px 0 0;padding:8px 0 0;border-left:0;border-top:1px solid var(--sx-line)}
+  .sx-nav a.sx-link{display:flex;padding:13px 14px;font-size:1rem}
+  .sx-js .sx-toggle{display:inline-flex}
+  .sx-js .sx-nav{display:none}
+  .sx-js .sx-open .sx-nav{display:flex}
+}
+@media (max-width:400px){.sx-bar{padding:10px 16px}.sx-mark{height:30px}.sx-word{height:20px}}
+
+/* ---------- footer ---------- */
+.sx-footer{position:relative;z-index:2;margin:0;padding:44px 0 calc(32px + env(safe-area-inset-bottom,0px));background:rgba(5,10,31,.94);border-top:1px solid var(--sx-line);color:var(--sx-dim);font-size:.95rem}
+.sx-foot{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px 36px}
+.sx-flogo{width:170px;height:auto;display:block;margin:0 0 12px}
+.sx-footer p{margin:0 0 .6em;color:var(--sx-dim)}
+.sx-footer h2{margin:0 0 12px;font:600 .8rem/1.3 Manrope,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sx-ink)}
+.sx-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sx-footer a{color:var(--sx-dim);text-decoration:none}
+.sx-footer a:hover{color:#fff;text-decoration:underline}
+.sx-footer .sx-fbrand a{display:inline-block}
+.sx-footer .sx-fmail{color:var(--sx-cyan)}
+.sx-footer li .sx-soon{margin-left:6px}
+.sx-fbase{max-width:1160px;margin:30px auto 0;padding:18px 24px 0;border-top:1px solid var(--sx-line);font-size:.85rem;color:var(--sx-dim)}
+@media (max-width:860px){.sx-foot{grid-template-columns:1fr 1fr}.sx-fbrand{grid-column:1/-1}}
+@media (max-width:420px){.sx-foot{grid-template-columns:1fr}}
+
+/* an open menu is a solid panel, so page text underneath can never show through it */
+.sx-js .sx-open{background:#050a1f;box-shadow:0 20px 44px rgba(0,0,0,.55)}

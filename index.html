@@ -12,19 +12,22 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/nav.css">
+<script src="js/nav.js"></script>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="static-core" aria-hidden="true"><img src="assets/mark-large.webp" alt="" width="560" height="384"></div>
 
-<header class="top">
-  <a class="brand" href="#top" aria-label="CallMint.si home"><img class="brand-mark" src="assets/mark.webp" alt="" width="55" height="38"><img class="brand-word" src="assets/wordmark.webp" alt="callmint.si" width="137" height="24"></a>
-  <nav aria-label="Main">
-    <a href="#how">How it works</a>
-    <a href="#build">Workspace</a>
-    <a href="#vision">Roadmap</a>
-    <a class="nav-cta" href="app-builder.html">App Builder</a>
-  </nav>
+<header class="sx-header sx-overlay">
+  <div class="sx-bar">
+    <a class="sx-brand" href="index.html" aria-label="CallMint.si home"><img class="sx-mark" src="assets/mark.webp" alt="" width="55" height="38"><img class="sx-word" src="assets/wordmark.webp" alt="callmint.si" width="137" height="24"></a>
+    <button class="sx-toggle" type="button" aria-expanded="false" aria-controls="sx-menu"><span class="sx-sr">Menu</span><span class="sx-bars" aria-hidden="true"></span></button>
+    <nav class="sx-nav" id="sx-menu" aria-label="Main">
+      <ul class="sx-links"><li><a class="sx-link" href="product.html">Product</a></li><li><a class="sx-link" href="solutions.html">Solutions</a></li><li><a class="sx-link" href="resources.html">Resources</a></li><li><a class="sx-link" href="pricing.html">Pricing</a></li><li><a class="sx-link" href="faqs.html">FAQs</a></li><li><a class="sx-link" href="enterprise.html">Enterprise</a></li><li><a class="sx-link" href="company.html">Company</a></li></ul>
+      <ul class="sx-auth"><li><a class="sx-link" href="login.html">Log in <span class="sx-soon">soon</span></a></li><li><a class="sx-link sx-signup" href="signup.html">Sign up <span class="sx-soon">soon</span></a></li></ul>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
@@ -121,12 +124,14 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a href="#top"><img class="foot-logo" src="assets/logo-full.webp" alt="CallMint.si Super Intelligence" width="200" height="177"></a>
-    <p>An early demo, not a finished product.</p>
-    <p><a href="mailto:ai@callmint.si">ai@callmint.si</a></p>
+<footer class="sx-footer">
+  <div class="sx-foot">
+    <div class="sx-fbrand"><a href="index.html"><img class="sx-flogo" src="assets/logo-full.webp" alt="CallMint.si Super Intelligence" width="170" height="150"></a><p>An early demo, not a finished product.</p><p><a class="sx-fmail" href="mailto:ai@callmint.si">ai@callmint.si</a></p></div>
+    <div><h2>Explore</h2><ul><li><a href="product.html">Product</a></li><li><a href="index.html#build">Blueprint demo</a></li><li><a href="app-builder.html">App Builder</a></li><li><a href="resources.html">Resources</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
+    <div><h2>Not available yet</h2><ul><li><a href="solutions.html">Solutions</a> <span class="sx-soon">soon</span></li><li><a href="pricing.html">Pricing</a> <span class="sx-soon">soon</span></li><li><a href="enterprise.html">Enterprise</a> <span class="sx-soon">soon</span></li><li><a href="login.html">Log in</a> <span class="sx-soon">soon</span></li><li><a href="signup.html">Sign up</a> <span class="sx-soon">soon</span></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="company.html">About CallMint.si</a></li><li><a href="index.html#vision">Roadmap</a></li><li><a href="mailto:ai@callmint.si">Contact</a></li></ul></div>
   </div>
+  <p class="sx-fbase">CallMint.si is an early-stage product. Anything marked “soon” is not available yet.</p>
 </footer>
 <script defer src="js/world.js"></script>
 <script defer src="js/blueprint-demo.js"></script>
