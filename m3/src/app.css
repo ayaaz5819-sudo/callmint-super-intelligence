@@ -1,0 +1,77 @@
+/* Builder chrome. The brand bar stays midnight in light and dark mode: it is the CallMint identity. */
+:root {
+  --b-midnight: #070f24; --b-navy: #0e1c3d; --b-blue: #2f80ff; --b-cyan: #1fd2e6; --b-mint: #3be8b0;
+  --b-white: #f4f8ff; --b-dim: #a9bbd8; --b-turq: #1ec8c8;
+  --b-font: "Avenir Next", "Futura", "Century Gothic", "Segoe UI", Roboto, system-ui, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: 100%;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--b-midnight); font-family: var(--b-font); overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--b-midnight); }
+.shell { height: 100%; display: flex; flex-direction: column; min-width: 0; }
+.bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 16px;
+  background: var(--b-midnight); color: var(--b-white); border-bottom: 1px solid rgba(31,210,230,.25);
+}
+.wordmark { font-weight: 700; font-size: 1.3rem; letter-spacing: -.01em; color: var(--b-white); }
+.wordmark .si { color: var(--b-turq); }
+.tag { color: var(--b-dim); font-size: .85rem; }
+.actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.bar button, .sheet button {
+  min-height: 40px; padding: 8px 16px; border-radius: 999px; font: 600 .92rem/1.2 var(--b-font); cursor: pointer;
+  background: transparent; color: inherit; border: 1px solid rgba(169,187,216,.45);
+}
+.bar button.primary, .sheet button.primary { background: linear-gradient(120deg, var(--b-mint), var(--b-cyan)); color: #04162a; border-color: transparent; }
+.bar button:focus-visible, .sheet button:focus-visible, .sheet input:focus-visible, .sheet select:focus-visible, .sheet textarea:focus-visible { outline: 3px solid var(--b-cyan); outline-offset: 2px; }
+.status { margin: 0; padding: 0 16px; min-height: 0; background: var(--b-navy); color: var(--b-mint); font-size: .88rem; }
+.status:not(:empty) { padding: 6px 16px; }
+.editor { flex: 1; min-height: 0; min-width: 0; background: #fff; }
+.saved-note { font-size: .8rem; color: #5a6b85; padding: 0 8px; }
+.sheet {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  border: 1px solid rgba(31,210,230,.3); border-radius: 20px; padding: 22px;
+  background: var(--b-navy); color: var(--b-white);
+}
+.sheet::backdrop { background: rgba(3, 8, 20, .7); }
+.sheet h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.sheet .hint { color: var(--b-dim); margin: 0 0 12px; font-size: .92rem; }
+.sheet label { display: grid; gap: 6px; margin: 12px 0; font-size: .9rem; color: var(--b-dim); }
+.sheet input, .sheet select, .sheet textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; font: inherit; font-size: 1rem;
+  background: var(--b-midnight); color: var(--b-white); border: 1px solid rgba(169,187,216,.35);
+}
+.sheet .code { margin-top: 12px; font: .78rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+.sheet .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.sheet .err { color: #ffb4a8; min-height: 1.2em; margin: 6px 0 0; }
+@media (max-width: 560px) { .tag { display: none; } .bar { padding: 8px 12px; } .bar button { padding: 8px 12px; } }
+.sheet label.check { display: flex; align-items: center; gap: 10px; color: var(--b-white); font-size: 1rem; margin-top: 18px; }
+.sheet label.check input { width: 22px; height: 22px; accent-color: var(--b-mint); }
+.ai-box { border-left: 2px solid var(--b-cyan); padding-left: 12px; margin: 4px 0 8px; }
+.sheet button[disabled] { opacity: .6; cursor: progress; }
+.sheet fieldset { border: 1px solid rgba(169,187,216,.3); border-radius: 12px; margin: 14px 0; padding: 8px 12px 12px; }
+.sheet legend { color: var(--b-dim); font-size: .9rem; padding: 0 6px; }
+.plan-row { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+.plan-row input { flex: 1; min-width: 0; }
+.plan-row span { flex: 1; min-width: 0; }
+.plan-row button { min-height: 40px; min-width: 40px; padding: 6px 10px; }
+.plan-blocks { margin: 0; padding-left: 1.4em; }
+.sheet ul.err { padding-left: 1.2em; }
+
+/* CallMint.si brand logo */
+.brand-logo {
+  display: block;
+  width: 156px;
+  height: 42px;
+  object-fit: contain;
+  object-position: left center;
+  flex: 0 1 auto;
+}
+@media (max-width: 560px) {
+  .brand-logo { width: 132px; height: 38px; }
+}

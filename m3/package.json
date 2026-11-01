@@ -1,0 +1,32 @@
+{
+  "name": "callmint-builder-m3",
+  "version": "0.4.0",
+  "private": true,
+  "description": "CallMint.si M2-c builder prototype (fake provider default; optional SinoRouter behind a live gate; private backend)",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/inline-build.mjs",
+    "build:preview": "VITE_AI_TRANSPORT=inline-demo vite build && node scripts/inline-build.mjs preview",
+    "backend": "node backend/server.mjs",
+    "start:phone": "bash scripts/start-phone.sh",
+    "preview": "vite preview",
+    "licenses": "node scripts/check-licenses.mjs",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "test:guards": "node --test --test-concurrency=1 \"tests/guards/*.test.mjs\"",
+    "test:e2e": "node scripts/check-e2e-runtime.mjs && node --test --test-concurrency=1 \"tests/e2e/*.test.mjs\"",
+    "test:supported": "npm run build:preview && npm run build && npm run test:unit && npm run test:guards",
+    "test": "npm run build:preview && npm run build && npm run test:unit && npm run test:guards && npm run test:e2e"
+  },
+  "dependencies": {
+    "@puckeditor/core": "0.23.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}

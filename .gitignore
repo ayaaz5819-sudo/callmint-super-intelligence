@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+m3/node_modules/
+m3/dist/
+m3/.env
+m3/.env.*
+!m3/.env.example
+m3/.logo-backup-*/
+m3/*.before-deps
