@@ -18,7 +18,7 @@
 
   function reveal() {
     if (reduce || !('IntersectionObserver' in window)) return;
-    var items = q('.pipeline li, .lane, .hm-card, .story-intro, .sample .wrap > *, .vision .wrap > h2, .vision .wrap > p, .work, .page-hero > *, main .card, main .glass');
+    var items = q('.pipeline li, .lane, .hm-card, .story-intro, .sample .wrap > *, .work, .page-hero > *, main .card, main .glass, .cx-flow li, .cx-tile, .cx-kicker, .cx-marquee, .cx-final .actions');
     var seen = [];
     items = items.filter(function (el) { if (seen.indexOf(el) >= 0 || el.closest('.hero')) return false; seen.push(el); return true; });
     var io = new IntersectionObserver(function (es) {
@@ -83,6 +83,19 @@
     requestAnimationFrame(frame);
   }
 
-  function go() { try { header(); reveal(); cards(); dust(); } catch (e) { /* the site works without the polish layer */ } }
+  // Homepage cinematics: the hero eases away as you scroll (--hx on the hero), and section headings settle into place (--sv per heading).
+  function cinema() {
+    var hero = d.querySelector('.cx-hero'); if (!hero || reduce) return;
+    var heads = q('.cx-h'), tick = false;
+    function upd() {
+      tick = false; var vh = innerHeight || 1;
+      hero.style.setProperty('--hx', Math.min(1, Math.max(0, scrollY / (vh * 0.8))).toFixed(3));
+      heads.forEach(function (h) { var r = h.getBoundingClientRect(), v = 1 - Math.min(1, Math.max(0, (r.top - vh * 0.35) / (vh * 0.65))); h.style.setProperty('--sv', v.toFixed(3)); });
+    }
+    addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd); upd();
+  }
+
+  function go() { try { header(); reveal(); cards(); dust(); cinema(); } catch (e) { /* the site works without the polish layer */ } }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go); else go();
 })();
