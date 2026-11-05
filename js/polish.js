@@ -96,6 +96,25 @@
     addEventListener('resize', upd); upd();
   }
 
-  function go() { try { header(); reveal(); cards(); dust(); cinema(); } catch (e) { /* the site works without the polish layer */ } }
+  // Blueprint form: a progress meter of answered questions (display only; the form itself is untouched).
+  function meter() {
+    var m = d.querySelector('.cx-meter'), f = d.getElementById('idea-form'); if (!m || !f) return;
+    var ids = ['idea', 'kind', 'users', 'problem', 'features'], bar = m.querySelector('.cx-meter-bar'), n = m.querySelector('b');
+    function upd() {
+      var c = ids.filter(function (id) { var el = d.getElementById(id); return el && String(el.value).trim() !== ''; }).length;
+      n.textContent = c; bar.style.setProperty('--fill', (c / ids.length).toFixed(2));
+    }
+    f.addEventListener('input', upd); f.addEventListener('change', upd); f.addEventListener('reset', function () { setTimeout(upd, 0); }); upd();
+  }
+
+  // Holographic panels drift with the pointer (desktop pointers only).
+  function holo() {
+    var h = d.querySelector('.cx-holo'); if (!h || reduce || !fine) return;
+    var raf = 0, x = 0, y = 0;
+    addEventListener('pointermove', function (e) { x = (e.clientX / innerWidth - 0.5) * 2; y = (e.clientY / innerHeight - 0.5) * 2;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; h.style.setProperty('--px', x.toFixed(3)); h.style.setProperty('--py', y.toFixed(3)); }); }, { passive: true });
+  }
+
+  function go() { try { header(); reveal(); cards(); dust(); cinema(); meter(); holo(); } catch (e) { /* the site works without the polish layer */ } }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', go); else go();
 })();
