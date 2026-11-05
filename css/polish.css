@@ -88,3 +88,7 @@
 .sx-footer a { transition: color .2s ease; }
 .sx-footer a:hover { color: #fff; text-decoration: none; }
 .sx-fbase { max-width: 1160px; margin: 44px auto 0 !important; padding: 22px 24px 0; border-top: 1px solid rgba(130, 180, 255, .1); font-size: .82rem; color: #6f82a8 !important; }
+
+/* auth integration: show the right state of the log-in / sign-up pages (js/auth-links.js adds .auth-open when accounts are open) */
+.auth-open [data-auth="closed"] { display: none !important; }
+html:not(.auth-open) [data-auth="open"] { display: none !important; }

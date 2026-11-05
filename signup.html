@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/polish.css">
 <link rel="stylesheet" href="css/pages.css">
+<script src="js/app-config.js"></script>
+<script src="js/auth-links.js"></script>
 <script src="js/nav.js"></script>
 <script defer src="js/polish.js"></script>
 </head>
@@ -31,18 +33,25 @@
   </div>
 </header>
 <main>
-  <section class="pg-hero"><div class="wrap">
+  <section class="pg-hero" data-auth="open"><div class="wrap">
+    <p class="pg-eyebrow">Sign up</p>
+    <h1>Create your account</h1>
+    <p class="lede">Create a CallMint account to save projects, keep each project's conversation and continue on any device.</p>
+    <div class="pg-actions"><a class="btn" href="#" data-app-link="account">Sign up</a><a class="btn ghost" href="#" data-app-link="workspace">Open your workspace</a></div>
+    <p class="pg-note">You will continue on the CallMint app. Email and password, or Google where enabled.</p>
+  </div></section>
+  <section class="pg-hero" data-auth="closed"><div class="wrap">
     <p class="pg-eyebrow">Sign up</p>
     <h1>Sign up is not available yet.</h1>
     <p class="pg-status"><span class="chip plan">Not available yet</span></p>
     <p class="lede">Accounts do not exist yet. This page has no form and does not ask for a password or any personal details.</p>
   </div></section>
-  <section class="pg-section"><div class="wrap">
+  <section class="pg-section" data-auth="closed"><div class="wrap">
     <h2>What exists today</h2>
     <p>You can try the blueprint demo and the App Builder without an account. Nothing you make is saved on CallMint, so download your draft from the App Builder if you want to keep it.</p>
     <div class="pg-actions"><a class="btn" href="index.html#build">Try the blueprint demo</a><a class="btn ghost" href="app-builder.html">Open the App Builder</a></div>
   </div></section>
-  <section class="pg-section"><div class="wrap">
+  <section class="pg-section" data-auth="closed"><div class="wrap">
     <h2>Interested in accounts?</h2>
     <p>You can tell us you are interested by email. That does not create an account.</p>
     <p><a href="mailto:ai@callmint.si?subject=Interested%20in%20CallMint.si%20accounts">ai@callmint.si</a></p>

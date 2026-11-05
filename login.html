@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/polish.css">
 <link rel="stylesheet" href="css/pages.css">
+<script src="js/app-config.js"></script>
+<script src="js/auth-links.js"></script>
 <script src="js/nav.js"></script>
 <script defer src="js/polish.js"></script>
 </head>
@@ -31,18 +33,25 @@
   </div>
 </header>
 <main>
-  <section class="pg-hero"><div class="wrap">
+  <section class="pg-hero" data-auth="open"><div class="wrap">
+    <p class="pg-eyebrow">Log in</p>
+    <h1>Log in</h1>
+    <p class="lede">Log in to your CallMint workspace: your projects, conversations and credits.</p>
+    <div class="pg-actions"><a class="btn" href="#" data-app-link="account">Log in</a><a class="btn ghost" href="#" data-app-link="workspace">Open your workspace</a></div>
+    <p class="pg-note">You will continue on the CallMint app. Email and password, or Google where enabled.</p>
+  </div></section>
+  <section class="pg-hero" data-auth="closed"><div class="wrap">
     <p class="pg-eyebrow">Log in</p>
     <h1>Log in is not available yet.</h1>
     <p class="pg-status"><span class="chip plan">Not available yet</span></p>
     <p class="lede">Accounts do not exist yet. This page has no form and does not ask for a password or any personal details.</p>
   </div></section>
-  <section class="pg-section"><div class="wrap">
+  <section class="pg-section" data-auth="closed"><div class="wrap">
     <h2>What exists today</h2>
     <p>Until accounts exist, nothing you make is saved on CallMint. In the App Builder you can download your draft as a file.</p>
     <div class="pg-actions"><a class="btn" href="app-builder.html">Open the App Builder</a><a class="btn ghost" href="index.html">Back to the homepage</a></div>
   </div></section>
-  <section class="pg-section"><div class="wrap">
+  <section class="pg-section" data-auth="closed"><div class="wrap">
     <h2>Need something?</h2>
     <p>Questions are welcome by email.</p>
     <p><a href="mailto:ai@callmint.si?subject=A%20question%20about%20CallMint.si">ai@callmint.si</a></p>
