@@ -1,0 +1,65 @@
+/* CallMint.si polish layer: transitions, hover depth, reveal on scroll, page transitions. Pure CSS, no libraries.
+   It sits on top of site.css / nav.css and the existing 3D world; nothing here changes layout or content. */
+
+/* ---------- page transitions (supported browsers fade between pages; others navigate as before) ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: pl-out .22s cubic-bezier(.4, 0, .6, 1) both; }
+::view-transition-new(root) { animation: pl-in .38s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes pl-out { to { opacity: 0; transform: translateY(-6px); } }
+@keyframes pl-in { from { opacity: 0; transform: translateY(10px); } }
+
+/* ---------- navigation ---------- */
+.sx-header { transition: background-color .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.sx-header.sx-overlay:not(.pl-scrolled) { background: linear-gradient(180deg, rgba(5, 10, 31, .72), rgba(5, 10, 31, 0)); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: transparent; }
+.sx-header.pl-scrolled { box-shadow: 0 10px 40px -18px rgba(0, 0, 0, .75), 0 1px 0 rgba(46, 242, 181, .14); }
+.sx-nav a.sx-link { position: relative; transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+.sx-nav a.sx-link::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, #2ef2b5, #22d3ee); transform: scaleX(0); transform-origin: left; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+.sx-nav a.sx-link:hover::after, .sx-nav a.sx-link:focus-visible::after { transform: scaleX(1); }
+.sx-nav a.sx-link[aria-current="page"]::after { display: none; }
+.sx-brand .sx-mark { transition: transform .5s cubic-bezier(.2, .7, .2, 1), filter .4s ease; }
+.sx-brand:hover .sx-mark { transform: rotate(-6deg) scale(1.06); filter: drop-shadow(0 0 10px rgba(46, 242, 181, .55)); }
+
+/* ---------- buttons ---------- */
+.btn { position: relative; transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, filter .25s ease; will-change: transform; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 12px 34px -10px rgba(46, 242, 181, .55), 0 0 0 1px rgba(255, 255, 255, .08) inset; filter: brightness(1.06); }
+.btn.ghost:hover { box-shadow: 0 12px 34px -14px rgba(34, 211, 238, .5), 0 0 0 1px rgba(34, 211, 238, .5) inset; }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: .08s; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---------- cards: lift, pointer spotlight, soft rim light ---------- */
+.lane, .pipeline li, .hm-card, .glass.work, #sample.glass { position: relative; isolation: isolate; transform-style: preserve-3d;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s ease, border-color .35s ease, background-color .35s ease; }
+.lane::before, .pipeline li::before, .hm-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(46, 242, 181, .16), rgba(34, 211, 238, .06) 40%, transparent 70%); transition: opacity .35s ease; }
+.lane:hover, .pipeline li:hover, .hm-card:hover { border-color: rgba(46, 242, 181, .42); box-shadow: 0 22px 50px -22px rgba(0, 0, 0, .8), 0 0 0 1px rgba(46, 242, 181, .12), 0 0 40px -12px rgba(34, 211, 238, .35); }
+.lane:hover::before, .pipeline li:hover::before, .hm-card:hover::before { opacity: 1; }
+.lane:not(.pl-tilting):hover, .pipeline li:not(.pl-tilting):hover, .hm-card:not(.pl-tilting):hover { transform: translateY(-5px); }
+.lane.pl-tilting, .pipeline li.pl-tilting, .hm-card.pl-tilting { transition-duration: .12s, .45s, .35s, .35s; }
+.chip { transition: transform .25s ease, box-shadow .25s ease; }
+.lane:hover .chip, .pipeline li:hover .chip { transform: translateY(-1px); box-shadow: 0 0 18px -4px currentColor; }
+
+/* ---------- hero depth: a soft light behind the headline (the 3D core sits on the right) ---------- */
+.hero { position: relative; }
+.hero::before { content: ""; position: absolute; left: -10vw; top: 18%; width: 60vw; height: 64%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(34, 211, 238, .10), rgba(59, 123, 255, .05) 55%, transparent); filter: blur(10px); }
+.hero h1 { background: linear-gradient(180deg, #fff 30%, #bfeaff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ---------- ambient dust layer (canvas added by polish.js, behind the 3D world) ---------- */
+#pl-dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: calc(var(--world-dim, 1) * .9); }
+
+/* ---------- reveal on scroll (only when JS is running; content is fully visible without it) ---------- */
+.sx-js .pl-rv { opacity: 0; transform: translateY(22px); filter: blur(4px);
+  transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1), filter .8s ease; transition-delay: var(--rv-d, 0s); }
+.sx-js .pl-rv.pl-in { opacity: 1; transform: none; filter: none; }
+
+@media (hover: none) {
+  .lane:hover, .pipeline li:hover, .hm-card:hover { transform: none !important; }
+  .btn:hover { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .sx-js .pl-rv { opacity: 1; transform: none; filter: none; transition: none; }
+  .btn, .btn:hover, .lane, .pipeline li, .hm-card, .lane:hover, .pipeline li:hover, .hm-card:hover { transition: none; transform: none !important; }
+  #pl-dust { display: none; }
+}
