@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="CallMint Super Intelligence — early app builder workspace">
+<link rel="canonical" href="https://callmint.si/app-builder.html">
+<meta property="og:site_name" content="CallMint.si">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en">
+<meta property="og:title" content="App Builder | CallMint.si">
+<meta property="og:description" content="CallMint Super Intelligence — early app builder workspace">
+<meta property="og:url" content="https://callmint.si/app-builder.html">
+<meta property="og:image" content="https://callmint.si/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="callmint.si: five products, one platform. AI App Builder is an early prototype; four more are in development.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Builder | CallMint.si">
+<meta name="twitter:description" content="CallMint Super Intelligence — early app builder workspace">
+<meta name="twitter:image" content="https://callmint.si/assets/og-image.png">
 <title>App Builder | CallMint.si</title>
 <link rel="icon" href="assets/favicon-64.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Sora:wght@600&display=swap">
@@ -13,6 +28,7 @@
 </style>
 <link rel="stylesheet" href="css/nav.css">
 <link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/launch.css">
 <script src="js/app-config.js"></script>
 <script src="js/auth-links.js"></script>
 <script src="js/nav.js"></script>
@@ -24,14 +40,15 @@
     <a class="sx-brand" href="index.html" aria-label="CallMint.si home"><img class="sx-mark" src="assets/mark.webp" alt="" width="55" height="38"><img class="sx-word" src="assets/wordmark.webp" alt="callmint.si" width="137" height="24"></a>
     <button class="sx-toggle" type="button" aria-expanded="false" aria-controls="sx-menu"><span class="sx-sr">Menu</span><span class="sx-bars" aria-hidden="true"></span></button>
     <nav class="sx-nav" id="sx-menu" aria-label="Main">
-      <ul class="sx-links"><li><a class="sx-link" href="product.html">Product</a></li><li><a class="sx-link" href="solutions.html">Solutions</a></li><li><a class="sx-link" href="resources.html">Resources</a></li><li><a class="sx-link" href="pricing.html">Pricing</a></li><li><a class="sx-link" href="faqs.html">FAQs</a></li><li><a class="sx-link" href="enterprise.html">Enterprise</a></li><li><a class="sx-link" href="company.html">Company</a></li></ul>
+      <ul class="sx-links"><li class="sx-has-sub sx-here"><a class="sx-link" href="product.html">Products</a><ul class="sx-sub" aria-label="The five products"><li><a href="app-builder.html" aria-current="page"><span>AI App Builder</span><span class="sx-st st-proto">Early prototype</span></a></li><li><a href="intelligence.html"><span>CallMint Intelligence</span><span class="sx-st st-dev">In development</span></a></li><li><a href="automations.html"><span>Automations &amp; Workflows</span><span class="sx-st st-dev">In development</span></a></li><li><a href="calling-agents.html"><span>AI Calling Agents</span><span class="sx-st st-dev">In development</span></a></li><li><a href="game-builder.html"><span>Game Builder</span><span class="sx-st st-dev">In development</span></a></li></ul></li><li><a class="sx-link" href="resources.html">Resources</a></li><li><a class="sx-link" href="pricing.html">Pricing</a></li><li><a class="sx-link" href="faqs.html">FAQs</a></li><li><a class="sx-link" href="company.html">Company</a></li></ul>
       <ul class="sx-auth"><li><a class="sx-link" href="login.html">Log in <span class="sx-soon">soon</span></a></li><li><a class="sx-link sx-signup" href="signup.html">Sign up <span class="sx-soon">soon</span></a></li></ul>
     </nav>
   </div>
 </header>
 <div class="wrap">
+<p class="pp-appbar"><span class="pp-chip proto">Early prototype</span><span>AI App Builder &middot; product 1 of 5</span><a href="product.html">All products</a><a href="resources.html">How to use it well</a></p>
 <h1>Turn your idea into a<br><span style="color:var(--mint)">first working draft.</span></h1>
-<p>Describe a simple web app. This prototype creates a downloadable starter page from a local template. It does not call an AI model yet.</p>
+<p>Describe a simple web app. This prototype creates a downloadable starter page from a local template. It does not call an AI model yet: AI generation is in development. No account is needed and nothing you type leaves this page.</p>
 <div class="layout">
 <section class="panel" aria-labelledby="form-title"><h2 id="form-title">1. Describe your app</h2><p>Start small. You can refine the draft after generating it.</p>
 <form id="builder-form">
@@ -55,12 +72,12 @@ Mobile-friendly layout</textarea>
 </div>
 <footer class="sx-footer">
   <div class="sx-foot">
-    <div class="sx-fbrand"><a href="index.html"><img class="sx-flogo" src="assets/logo-full.webp" alt="CallMint.si Super Intelligence" width="170" height="150"></a><p>An early demo, not a finished product.</p><p><a class="sx-fmail" href="mailto:ai@callmint.si">ai@callmint.si</a></p></div>
-    <div><h2>Explore</h2><ul><li><a href="product.html">Product</a></li><li><a href="index.html#build">Blueprint demo</a></li><li><a href="app-builder.html">App Builder</a></li><li><a href="resources.html">Resources</a></li><li><a href="faqs.html">FAQs</a></li></ul></div>
-    <div><h2>Not available yet</h2><ul><li><a href="solutions.html">Solutions</a> <span class="sx-soon">soon</span></li><li><a href="pricing.html">Pricing</a> <span class="sx-soon">soon</span></li><li><a href="enterprise.html">Enterprise</a> <span class="sx-soon">soon</span></li><li><a href="login.html">Log in</a> <span class="sx-soon">soon</span></li><li><a href="signup.html">Sign up</a> <span class="sx-soon">soon</span></li></ul></div>
-    <div><h2>Company</h2><ul><li><a href="company.html">About CallMint.si</a></li><li><a href="index.html#vision">Roadmap</a></li><li><a href="mailto:ai@callmint.si">Contact</a></li></ul></div>
+    <div class="sx-fbrand"><a href="index.html"><img class="sx-flogo" src="assets/logo-full.webp" alt="CallMint.si Super Intelligence" width="170" height="150"></a><p class="sx-fnote">Early stage. Every product is labelled with what works today.</p><p><a class="sx-fmail" href="mailto:ai@callmint.si">ai@callmint.si</a></p></div>
+    <div><h2>Products</h2><ul><li><a href="app-builder.html">AI App Builder</a></li><li><a href="intelligence.html">CallMint Intelligence</a></li><li><a href="automations.html">Automations &amp; Workflows</a></li><li><a href="calling-agents.html">AI Calling Agents</a></li><li><a href="game-builder.html">Game Builder</a></li><li><a href="product.html">All products</a></li></ul></div>
+    <div><h2>Explore</h2><ul><li><a href="index.html#build">Blueprint demo</a></li><li><a href="resources.html">Resources</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faqs.html">FAQs</a></li><li><a href="solutions.html">Solutions</a> <span class="sx-soon">soon</span></li><li><a href="enterprise.html">Enterprise</a> <span class="sx-soon">soon</span></li></ul></div>
+    <div><h2>Company</h2><ul><li><a href="company.html">About CallMint.si</a></li><li><a href="index.html#vision">Roadmap</a></li><li><a href="mailto:ai@callmint.si">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="login.html">Log in</a> <span class="sx-soon">soon</span></li><li><a href="signup.html">Sign up</a> <span class="sx-soon">soon</span></li></ul></div>
   </div>
-  <p class="sx-fbase">CallMint.si is an early-stage product. Anything marked “soon” is not available yet.</p>
+  <p class="sx-fbase">CallMint.si is an early-stage product. “Early prototype” means you can try it today; “In development” and “soon” mean it is not available yet.</p>
 </footer>
 <script>
 (function(){

@@ -1,0 +1,68 @@
+/* CallMint.si public-launch layer. Loaded last. Adds the Products menu, the five-product cards, product pages, draft legal pages and the 404 page.
+   Everything is prefixed sx- (header/footer), pp- (product pages) or lg- (legal) so it cannot change existing pages. Colours are literal so the file also works on the
+   App Builder page, which has its own stylesheet. */
+
+/* ---------- Products menu (desktop: opens on hover or keyboard focus; narrow screens: always listed inside the open menu) ---------- */
+.sx-has-sub{position:relative}
+.sx-sub{display:none;position:absolute;left:0;top:100%;z-index:60;min-width:330px;margin:0;padding:8px;list-style:none;background:#07102b;border:1px solid rgba(130,180,255,.22);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.sx-sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}      /* keeps the menu open while the pointer crosses the gap */
+.sx-has-sub:hover>.sx-sub,.sx-has-sub:focus-within>.sx-sub{display:block}
+.sx-nav .sx-sub a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 13px;border-radius:11px;color:#eaf2ff;text-decoration:none;font:600 .93rem/1.25 Manrope,system-ui,sans-serif}
+.sx-nav .sx-sub a:hover,.sx-nav .sx-sub a:focus-visible{background:rgba(34,211,238,.1);color:#fff}
+.sx-nav .sx-sub a[aria-current="page"]{background:rgba(34,211,238,.14);box-shadow:inset 0 0 0 1px rgba(34,211,238,.32)}
+.sx-has-sub.sx-here>a.sx-link{color:#fff}
+.sx-st{flex:0 0 auto;font:700 .62rem/1.7 Manrope,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:0 8px;color:#94a8cc;border:1px solid rgba(148,168,204,.4)}
+.sx-st.st-proto{color:#22d3ee;border-color:rgba(34,211,238,.5)}
+@media (max-width:1180px){
+  .sx-sub{display:block;position:static;min-width:0;margin:2px 0 6px 12px;padding:0 0 0 10px;background:none;border:0;border-left:1px solid rgba(130,180,255,.22);border-radius:0;box-shadow:none}
+  .sx-sub::before{display:none}
+  .sx-nav .sx-sub a{padding:12px 12px;font-size:.98rem}
+}
+
+/* ---------- footer ---------- */
+.sx-footer .sx-fnote{max-width:30ch}
+
+/* ---------- homepage: the five products are links ---------- */
+.cx-lanes a.lane{color:inherit;text-decoration:none;display:flex}
+.cx-lanes a.lane:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cx-lanes .cx-state.dev{color:#94a8cc}
+
+/* ---------- product hub and product pages ---------- */
+.pp-chip{display:inline-block;padding:3px 11px;border-radius:999px;font:600 .78rem/1.6 Manrope,system-ui,sans-serif;white-space:nowrap}
+.pp-chip.proto{color:#22d3ee;background:rgba(34,211,238,.1);box-shadow:0 0 0 1px rgba(34,211,238,.32) inset}
+.pp-chip.dev{color:#c5d4f0;background:rgba(148,168,204,.1);box-shadow:0 0 0 1px rgba(148,168,204,.32) inset}
+.chip.dev{color:#c5d4f0;background:rgba(148,168,204,.1);box-shadow:0 0 0 1px rgba(148,168,204,.32) inset}
+.pp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0 8px}
+.pp-card{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:22px;background:rgba(10,20,51,.62);border:1px solid rgba(130,180,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#eaf2ff;text-decoration:none;transition:border-color .25s,transform .25s}
+.pp-card:hover{border-color:rgba(46,242,181,.45);transform:translateY(-3px)}
+.pp-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pp-card .pp-n{font:600 .78rem/1 Manrope,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#2ef2b5}
+.pp-card h3{margin:0;font-size:1.25rem}
+.pp-card p{margin:0;color:#c5d4f0}
+.pp-card .pp-go{margin-top:auto;color:#22d3ee;font-weight:600}
+.pp-hero .pg-status{margin:4px 0 14px}
+.pp-steps{counter-reset:pp;list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;max-width:46rem}
+.pp-steps li{counter-increment:pp;position:relative;padding:16px 18px 16px 58px;border-radius:16px;background:rgba(10,20,51,.62);border:1px solid rgba(130,180,255,.16);color:#c5d4f0}
+.pp-steps li::before{content:counter(pp);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 .9rem/1 Manrope,system-ui,sans-serif;color:#050a1f;background:linear-gradient(135deg,#22d3ee,#2ef2b5)}
+.pp-steps strong{color:#fff}
+.pp-honest{margin:22px 0 0;padding:18px 20px;border-radius:16px;border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.06);color:#c5d4f0;max-width:46rem}
+.pp-honest strong{color:#fff}
+.pp-table{width:100%;max-width:46rem;border-collapse:collapse;margin:16px 0 0;font-size:.97rem}
+.pp-table th,.pp-table td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(130,180,255,.16);vertical-align:top;color:#c5d4f0}
+.pp-table th{color:#fff;font-weight:600;width:34%}
+.pp-appbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 14px;color:#94a8cc;font-size:.92rem}
+.pp-appbar a{color:#22d3ee}
+
+/* ---------- legal drafts and 404 ---------- */
+.lg-draft{margin:0 0 22px;padding:14px 18px;border-radius:14px;border:1px solid rgba(255,196,87,.45);background:rgba(255,196,87,.08);color:#ffe3a8;max-width:46rem}
+.lg-body{max-width:46rem}
+.lg-body h2{font-size:1.35rem;margin:30px 0 8px;letter-spacing:-.02em}
+.lg-body p,.lg-body li{color:#c5d4f0}
+.lg-body ul{padding-left:1.2em}
+.nf-code{font:700 clamp(4rem,14vw,8rem)/1 Sora,system-ui,sans-serif;letter-spacing:-.05em;background:linear-gradient(135deg,#22d3ee,#2ef2b5);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+
+/* ---------- pre-existing tablet issue: the decorative floating cards in "One idea. Endless forms." pushed the page 10px wider than a 820px screen ---------- */
+.cx-eco{overflow-x:clip}
+.pp-card .pp-chip{align-self:flex-start}
+/* pre-existing bug: on the homepage, before scrolling, the header is see-through, so an OPEN phone menu let the hero show through its links. An open menu is always solid. */
+.sx-js .sx-header.sx-overlay.sx-open:not(.pl-scrolled){background:#050a1f;border-bottom-color:rgba(130,180,255,.16)}
